@@ -11,8 +11,8 @@
 // import logoBg from "../../public/logo-bg.png"
 
 // const signUpSchema = z.object({
-//   firstName: z.string().min(2, "First name must be at least 2 characters").max(50),
-//   lastName: z.string().min(2, "Last name must be at least 2 characters").max(50),
+//   first_name: z.string().min(2, "First name must be at least 2 characters").max(50),
+//   last_name: z.string().min(2, "Last name must be at least 2 characters").max(50),
 //   email: z.string().email("Invalid email address").max(255),
 //   phone: z.string().min(10, "Phone number must be at least 10 digits").max(15),
 //   password: z.string().min(6, "Password must be at least 6 characters").max(100),
@@ -33,8 +33,8 @@
 //   const [mode, setMode] = useState<'signup' | 'login'>(
 //     searchParams.get('mode') === 'login' ? 'login' : 'login'
 //   );
-//   const [firstName, setFirstName] = useState("");
-//   const [lastName, setLastName] = useState("");
+//   const [first_name, setfirst_name] = useState("");
+//   const [last_name, setlast_name] = useState("");
 //   const [email, setEmail] = useState("");
 //   const [phone, setPhone] = useState("");
 //   const [password, setPassword] = useState("");
@@ -64,7 +64,7 @@
 //     try {
 //       if (mode === 'signup') {
 //         const validation = signUpSchema.safeParse({
-//           firstName, lastName, email, phone, password, confirmPassword, termsAccepted
+//           first_name, last_name, email, phone, password, confirmPassword, termsAccepted
 //         });
 //         if (!validation.success) {
 //           const fieldErrors: Record<string, string> = {};
@@ -78,7 +78,7 @@
 //           return;
 //         }
 
-//         const fullName = `${firstName} ${lastName}`.trim();
+//         const fullName = `${first_name} ${last_name}`.trim();
 //         const { error } = await signUp(email, password, fullName, referralCode || undefined);
 //         if (error) {
 //           if (error.message.includes('already registered')) {
@@ -157,30 +157,30 @@
 //               <>
 //                 <div className="grid grid-cols-2 gap-3">
 //                   <div>
-//                     <Label htmlFor="firstName" className="text-lg font-medium text-white">First Name</Label>
+//                     <Label htmlFor="first_name" className="text-lg font-medium text-white">First Name</Label>
 //                     <Input
-//                       id="firstName"
+//                       id="first_name"
 //                       type="text"
-//                       value={firstName}
-//                       onChange={(e) => setFirstName(e.target.value)}
+//                       value={first_name}
+//                       onChange={(e) => setfirst_name(e.target.value)}
 //                       placeholder="John"
 //                       className="mt-1.5 h-12 text-base rounded-xl"
 //                       required
 //                     />
-//                     {errors.firstName && <p className="text-destructive text-xs mt-1">{errors.firstName}</p>}
+//                     {errors.first_name && <p className="text-destructive text-xs mt-1">{errors.first_name}</p>}
 //                   </div>
 //                   <div>
-//                     <Label htmlFor="lastName" className="text-lg font-medium text-white">Last Name</Label>
+//                     <Label htmlFor="last_name" className="text-lg font-medium text-white">Last Name</Label>
 //                     <Input
-//                       id="lastName"
+//                       id="last_name"
 //                       type="text"
-//                       value={lastName}
-//                       onChange={(e) => setLastName(e.target.value)}
+//                       value={last_name}
+//                       onChange={(e) => setlast_name(e.target.value)}
 //                       placeholder="Doe"
 //                       className="mt-1.5 h-12 text-base rounded-xl"
 //                       required
 //                     />
-//                     {errors.lastName && <p className="text-destructive text-xs mt-1">{errors.lastName}</p>}
+//                     {errors.last_name && <p className="text-destructive text-xs mt-1">{errors.last_name}</p>}
 //                   </div>
 //                 </div>
 
@@ -341,8 +341,14 @@ import logoBg from "../../public/logo-bg.png";
 
 const signUpSchema = z
   .object({
-    firstName: z.string().min(2, "First name must be at least 2 characters").max(50),
-    lastName: z.string().min(2, "Last name must be at least 2 characters").max(50),
+    first_name: z
+      .string()
+      .min(2, "First name must be at least 2 characters")
+      .max(50),
+    last_name: z
+      .string()
+      .min(2, "Last name must be at least 2 characters")
+      .max(50),
     username: z
       .string()
       .min(3, "username must be at least 3 characters")
@@ -382,8 +388,8 @@ export default function Auth() {
   const [mode, setMode] = useState<"signup" | "login">(
     searchParams.get("mode") === "login" ? "login" : "login",
   );
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
+  const [first_name, setfirst_name] = useState("");
+  const [last_name, setlast_name] = useState("");
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -420,8 +426,8 @@ export default function Auth() {
           password,
           confirmPassword,
           termsAccepted,
-          firstName,
-          lastName
+          first_name,
+          last_name,
         });
         if (!validation.success) {
           const fieldErrors: Record<string, string> = {};
@@ -435,14 +441,26 @@ export default function Auth() {
           return;
         }
 
-        // const fullName = `${firstName} ${lastName}`.trim();
+        // const fullName = `${first_name} ${last_name}`.trim();
         const { error } = await signUp(
           email,
           password,
           username,
+          first_name,
+          last_name,
           phone,
           referralCode || undefined,
         );
+        // const { error } = await signUp(email, password, {
+        //   data: {
+        //     username: username,
+        //     first_name: first_name,
+        //     last_name: last_name,
+        //     full_name: `${first_name} ${last_name}`.trim(),
+        //     phone: phone,
+        //     referral_code: referralCode || undefined,
+        //   },
+        // });
         if (error) {
           if (error.message.includes("already registered")) {
             toast({
@@ -528,45 +546,45 @@ export default function Auth() {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <Label
-                      htmlFor="firstName"
+                      htmlFor="first_name"
                       className="text-lg font-medium text-white"
                     >
                       First Name
                     </Label>
                     <Input
-                      id="firstName"
+                      id="first_name"
                       type="text"
-                      value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
+                      value={first_name}
+                      onChange={(e) => setfirst_name(e.target.value)}
                       placeholder="John"
                       className="mt-1.5 h-12 text-base rounded-xl"
                       required
                     />
-                    {errors.firstName && (
+                    {errors.first_name && (
                       <p className="text-destructive text-xs mt-1">
-                        {errors.firstName}
+                        {errors.first_name}
                       </p>
                     )}
                   </div>
                   <div>
                     <Label
-                      htmlFor="lastName"
+                      htmlFor="last_name"
                       className="text-lg font-medium text-white"
                     >
                       Last Name
                     </Label>
                     <Input
-                      id="lastName"
+                      id="last_name"
                       type="text"
-                      value={lastName}
-                      onChange={(e) => setLastName(e.target.value)}
+                      value={last_name}
+                      onChange={(e) => setlast_name(e.target.value)}
                       placeholder="Doe"
                       className="mt-1.5 h-12 text-base rounded-xl"
                       required
                     />
-                    {errors.lastName && (
+                    {errors.last_name && (
                       <p className="text-destructive text-xs mt-1">
-                        {errors.lastName}
+                        {errors.last_name}
                       </p>
                     )}
                   </div>

@@ -8,7 +8,7 @@ interface AuthContextType {
   loading: boolean;
   isAdmin: boolean;
   // signUp: (email: string, password: string, fullName: string, referralCode?: string) => Promise<{ error: Error | null }>;
-  signUp: (email: string, password: string, username: string, phone: string, referralCode?: string) => Promise<{ error: Error | null }>;
+  signUp: (email: string, password: string, username: string, first_name: string, last_name: string, phone: string, referralCode?: string) => Promise<{ error: Error | null }>;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
 }
@@ -60,7 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setIsAdmin(!!data);
   };
 
-  const signUp = async (email: string, password: string, username: string, phone: string, referralCode?: string) => {
+  const signUp = async (email: string, password: string, username: string, first_name: String, last_name: String, phone: string, referralCode?: string) => {
     const redirectUrl = `${window.location.origin}/`;
     
     const { error } = await supabase.auth.signUp({
@@ -70,6 +70,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         emailRedirectTo: redirectUrl,
         data: {
           username: username,
+          first_name,
+          last_name,
           phone: phone,
           full_name: username,
           referred_by: referralCode || null,
