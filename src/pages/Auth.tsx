@@ -395,6 +395,7 @@ export default function Auth() {
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [referralInput, setReferralInput] = useState("");
   const [termsAccepted, setTermsAccepted] = useState(false);
   const referralCode = searchParams.get("ref") || "";
   const [showPassword, setShowPassword] = useState(false);
@@ -411,6 +412,14 @@ export default function Auth() {
       navigate("/dashboard");
     }
   }, [user, navigate]);
+
+  useEffect(() => {
+    if (referralCode) {
+      setReferralInput(referralCode);
+    } else {
+      setReferralInput(username);
+    }
+  }, [referralCode, username]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -449,7 +458,7 @@ export default function Auth() {
           first_name,
           last_name,
           phone,
-          referralCode || undefined,
+          referralInput || undefined,
         );
         // const { error } = await signUp(email, password, {
         //   data: {
@@ -730,6 +739,25 @@ export default function Auth() {
                     </p>
                   )}
                 </div>
+
+                {mode === "signup" && (
+                  <div>
+                    <Label
+                      htmlFor="referral"
+                      className="text-lg font-medium text-white"
+                    >
+                      Referral Code
+                    </Label>
+                    <Input
+                      id="referral"
+                      type="text"
+                      value={referralInput}
+                      onChange={(e) => setReferralInput(e.target.value)}
+                      placeholder="Referral code"
+                      className="mt-1.5 h-12 text-base rounded-xl"
+                    />
+                  </div>
+                )}
 
                 <div className="flex items-start gap-3 pt-2 text-white">
                   <Checkbox

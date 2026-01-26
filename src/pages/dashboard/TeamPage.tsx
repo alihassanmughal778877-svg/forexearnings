@@ -212,6 +212,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function TeamPage() {
   const { data: levels, isLoading } = useTeamLevels();
+  console.log(levels, "levelsssss")
   const { data: profile } = useProfile();
   const [copied, setCopied] = useState(false);
   const [expandedLevels, setExpandedLevels] = useState<number[]>([0]);
