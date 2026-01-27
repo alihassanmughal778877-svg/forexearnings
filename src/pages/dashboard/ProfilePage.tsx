@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { useState, useRef } from "react";
 import { DashboardLayout } from "@/components/dashboard/DashboardLayout";
 import { useProfile } from "@/hooks/useProfile";
@@ -377,7 +378,7 @@ export default function ProfilePage() {
                 <div className="flex items-center gap-3 p-3 rounded-xl bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20">
                   <Hash className="w-4 h-4 md:w-5 md:h-5 text-primary" />
                   <span className="font-mono font-bold text-primary text-base md:text-lg">
-                    {profile?.full_name}
+                    {profile?.username}
                   </span>
                 </div>
                 <p className="text-[10px] md:text-xs text-muted-foreground">

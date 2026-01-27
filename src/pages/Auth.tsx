@@ -341,18 +341,22 @@ import logoBg from "../../public/logo-bg.png";
 
 const signUpSchema = z
   .object({
-    first_name: z
+    firstName: z
       .string()
       .min(2, "First name must be at least 2 characters")
-      .max(50),
-    last_name: z
+      .max(50, "First name must be less than 50 characters"),
+    lastName: z
       .string()
       .min(2, "Last name must be at least 2 characters")
-      .max(50),
+      .max(50, "Last name must be less than 50 characters"),
     username: z
       .string()
-      .min(3, "username must be at least 3 characters")
-      .max(30, "Username must be at most 30 characters"),
+      .min(3, "Username must be at least 3 characters")
+      .max(30, "Username must be less than 30 characters")
+      .regex(
+        /^[a-zA-Z0-9_]+$/,
+        "Username can only contain letters, numbers and underscores",
+      ),
     email: z.string().email("Invalid email address").max(255),
     phone: z
       .string()
@@ -388,16 +392,17 @@ export default function Auth() {
   const [mode, setMode] = useState<"signup" | "login">(
     searchParams.get("mode") === "login" ? "login" : "login",
   );
-  const [first_name, setfirst_name] = useState("");
-  const [last_name, setlast_name] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [referralInput, setReferralInput] = useState("");
   const [termsAccepted, setTermsAccepted] = useState(false);
-  const referralCode = searchParams.get("ref") || "";
+  const [referralCode, setReferralCode] = useState(
+    searchParams.get("ref") || "",
+  );
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -413,14 +418,6 @@ export default function Auth() {
     }
   }, [user, navigate]);
 
-  useEffect(() => {
-    if (referralCode) {
-      setReferralInput(referralCode);
-    } else {
-      setReferralInput(username);
-    }
-  }, [referralCode, username]);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -429,14 +426,14 @@ export default function Auth() {
     try {
       if (mode === "signup") {
         const validation = signUpSchema.safeParse({
+          firstName,
+          lastName,
           username,
           email,
           phone,
           password,
           confirmPassword,
           termsAccepted,
-          first_name,
-          last_name,
         });
         if (!validation.success) {
           const fieldErrors: Record<string, string> = {};
@@ -450,26 +447,15 @@ export default function Auth() {
           return;
         }
 
-        // const fullName = `${first_name} ${last_name}`.trim();
         const { error } = await signUp(
           email,
           password,
-          username,
-          first_name,
-          last_name,
+          username, // ✅ username
+          firstName, // ✅ first_name
+          lastName, // ✅ last_name
           phone,
-          referralInput || undefined,
+          referralCode || undefined,
         );
-        // const { error } = await signUp(email, password, {
-        //   data: {
-        //     username: username,
-        //     first_name: first_name,
-        //     last_name: last_name,
-        //     full_name: `${first_name} ${last_name}`.trim(),
-        //     phone: phone,
-        //     referral_code: referralCode || undefined,
-        //   },
-        // });
         if (error) {
           if (error.message.includes("already registered")) {
             toast({
@@ -515,8 +501,8 @@ export default function Auth() {
           });
         } else {
           toast({
-            // title: "Welcome back!",
-            description: "You have signed in successfully.",
+            title: "Login successful!",
+            description: "Welcome back.",
           });
           navigate("/dashboard");
         }
@@ -555,49 +541,50 @@ export default function Auth() {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <Label
-                      htmlFor="first_name"
+                      htmlFor="firstName"
                       className="text-lg font-medium text-white"
                     >
                       First Name
                     </Label>
                     <Input
-                      id="first_name"
+                      id="firstName"
                       type="text"
-                      value={first_name}
-                      onChange={(e) => setfirst_name(e.target.value)}
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
                       placeholder="John"
                       className="mt-1.5 h-12 text-base rounded-xl"
                       required
                     />
-                    {errors.first_name && (
+                    {errors.firstName && (
                       <p className="text-destructive text-xs mt-1">
-                        {errors.first_name}
+                        {errors.firstName}
                       </p>
                     )}
                   </div>
                   <div>
                     <Label
-                      htmlFor="last_name"
+                      htmlFor="lastName"
                       className="text-lg font-medium text-white"
                     >
                       Last Name
                     </Label>
                     <Input
-                      id="last_name"
+                      id="lastName"
                       type="text"
-                      value={last_name}
-                      onChange={(e) => setlast_name(e.target.value)}
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
                       placeholder="Doe"
                       className="mt-1.5 h-12 text-base rounded-xl"
                       required
                     />
-                    {errors.last_name && (
+                    {errors.lastName && (
                       <p className="text-destructive text-xs mt-1">
-                        {errors.last_name}
+                        {errors.lastName}
                       </p>
                     )}
                   </div>
                 </div>
+
                 <div>
                   <Label
                     htmlFor="username"
@@ -609,8 +596,12 @@ export default function Auth() {
                     id="username"
                     type="text"
                     value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    placeholder="Enter your username"
+                    onChange={(e) =>
+                      setUsername(
+                        e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""),
+                      )
+                    }
+                    placeholder="your_username"
                     className="mt-1.5 h-12 text-base rounded-xl"
                     required
                   />
@@ -740,24 +731,26 @@ export default function Auth() {
                   )}
                 </div>
 
-                {mode === "signup" && (
-                  <div>
-                    <Label
-                      htmlFor="referral"
-                      className="text-lg font-medium text-white"
-                    >
-                      Referral Code
-                    </Label>
-                    <Input
-                      id="referral"
-                      type="text"
-                      value={referralInput}
-                      onChange={(e) => setReferralInput(e.target.value)}
-                      placeholder="Referral code"
-                      className="mt-1.5 h-12 text-base rounded-xl"
-                    />
-                  </div>
-                )}
+                <div>
+                  <Label
+                    htmlFor="referralCode"
+                    className="text-lg font-medium text-white"
+                  >
+                    Referral Code (Optional)
+                  </Label>
+                  <Input
+                    id="referralCode"
+                    type="text"
+                    value={referralCode}
+                    onChange={(e) =>
+                      setReferralCode(
+                        e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""),
+                      )
+                    }
+                    placeholder="Enter referral username"
+                    className="mt-1.5 h-12 text-base rounded-xl"
+                  />
+                </div>
 
                 <div className="flex items-start gap-3 pt-2 text-white">
                   <Checkbox

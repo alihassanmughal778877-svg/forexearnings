@@ -142,7 +142,7 @@ export default function PlansPage() {
 
   // Plan details with direct/indirect commissions
   const planDetails = [
-    { amount: 1000, daily: "30-35", direct: 70, indirect: 10 },
+    { amount: 1000, daily: "30-35", direct: 70, indirect: 30 },
     { amount: 2500, daily: "75-80", direct: 175, indirect: 75 },
     { amount: 5000, daily: "150-160", direct: 350, indirect: 150 },
     { amount: 8000, daily: "240-250", direct: 560, indirect: 240 },
@@ -229,7 +229,7 @@ export default function PlansPage() {
                   
                   {/* Plan Details */}
                   <div className="p-3 space-y-2">
-                    <div className="grid grid-cols-2 gap-2 text-center">
+                    <div className="grid grid-cols-3 gap-2 text-center">
                       <div className="bg-muted/50 rounded-lg p-2">
                         <div className="flex items-center justify-center gap-1 text-primary mb-1">
                           <TrendingUp className="w-3 h-3" />
@@ -244,13 +244,13 @@ export default function PlansPage() {
                         <p className="text-[10px] text-muted-foreground">Direct</p>
                         <p className="text-xs font-semibold text-foreground">Rs {details.direct}</p>
                       </div>
-                      {/* <div className="bg-muted/50 rounded-lg p-2">
+                      <div className="bg-muted/50 rounded-lg p-2">
                         <div className="flex items-center justify-center gap-1 text-primary mb-1">
                           <Users className="w-3 h-3" />
                         </div>
                         <p className="text-[10px] text-muted-foreground">Indirect</p>
                         <p className="text-xs font-semibold text-foreground">Rs {details.indirect}</p>
-                      </div> */}
+                      </div>
                     </div>
                     
                     <Button 
