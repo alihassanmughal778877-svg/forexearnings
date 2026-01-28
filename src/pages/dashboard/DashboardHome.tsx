@@ -29,7 +29,7 @@ import ArrowDownLeftMyPlans from "../../../public/work-plan.png";
 import ArrowDownLeftTeam from "../../../public/partners.png";
 import ArrowDownLeftwithdraw from "../../../public/atm.png";
 import support from "../../../public/customer-service.png";
-import app from "../../../public/smartphone.png";
+import app from "../../../public/whatsapp-logo-png_seeklogo-260688-Photoroom.png";
 import verify from "../../../public/paper.png";
 import { useTeamStats } from "@/hooks/useTeamStats";
 
@@ -242,35 +242,37 @@ export default function DashboardHome() {
           </div>
         </div>
 
-        {/* User Info Card */}
-        <div className="relative z-10 bg-card rounded-xl p-3 border border-[#008cff] shadow-lg">
-          {profileLoading || walletLoading ? (
-            <div className="flex justify-between items-center">
-              <Skeleton className="h-5 w-24" />
-              <Skeleton className="h-6 w-28" />
-            </div>
-          ) : (
-            <div className="flex justify-between items-center">
-              <div>
-                <p className="text-md font-semibold text-foreground">
-                  ID: {profile?.full_name || "User"}
-                </p>
-                <p className="text-[15px] text-muted-foreground">
-                  Ref-by: {referrer?.full_name || referrer?.email || "Direct"}
-                </p>
-              </div>
-              <div className="text-right">
-                <p className="text-[15px] text-muted-foreground">
-                  Current balance
-                </p>
-                <p className="text-lg font-bold text-primary">
-                  {wallet?.balance?.toLocaleString() || "0"}{" "}
-                  <span className="text-md">Rs</span>
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
+      {/* User Info Card */}
+<div className="relative z-10 bg-card rounded-xl p-3 border border-[#008cff] shadow-lg w-[75%] mx-auto">
+  {profileLoading || walletLoading ? (
+    <div className="flex justify-between items-center">
+      <Skeleton className="h-5 w-24" />
+      <Skeleton className="h-6 w-28" />
+    </div>
+  ) : (
+    <div className="flex justify-between items-center">
+      <div>
+        <p className="text-[15px] font-semibold text-foreground">
+          ID: {profile?.full_name || "User"}
+        </p>
+        <p className="text-[14px] text-muted-foreground">
+          Ref-by: {referrer?.full_name || referrer?.email || "Direct"}
+        </p>
+      </div>
+
+      <div className="text-right">
+        <p className="text-[14px] text-muted-foreground">
+          Current balance
+        </p>
+        <p className="text-[16px] font-bold text-primary">
+          {wallet?.balance?.toLocaleString() || "0"}{" "}
+          <span className="text-[14px]">Rs</span>
+        </p>
+      </div>
+    </div>
+  )}
+</div>
+
 
         {/* Refer Link Section */}
         <div className="bg-gradient-to-b from-[#008cff] to-[#005bb5] rounded-xl p-1.5 border border-[#0070cc] shadow-md max-w-full">
@@ -280,7 +282,7 @@ export default function DashboardHome() {
           </p>
 
           {/* Link Container: Bahut compact padding p-1 use ki hai */}
-          <div className="flex items-center gap-1 bg-white rounded-md p-1 shadow-inner">
+          <div className="flex items-center gap-1 bg-white rounded-md shadow-inner">
             {profileLoading ? (
               <Skeleton className="h-3 flex-1 bg-gray-200" />
             ) : (
@@ -310,9 +312,9 @@ export default function DashboardHome() {
         {/* Buttons Row */}
         <div className="grid grid-cols-4 gap-3 mt-5 text-center">
           {[
-            { img: support, label: "Support", href: "/dashboard" },
+            { img: support, label: "Customer Support", href: "/dashboard" },
             { img: ArrowDownLeftTeam, label: "Team" , href: "/dashboard/team" },
-            { img: app, label: "App", href: "https://whatsapp.com/channel/0029Vb7Hn3K1iUxf4zmKgs1h" },
+            { img: app, label: "Whatsapp", href: "https://whatsapp.com/channel/0029Vb7Hn3K1iUxf4zmKgs1h" },
             { img: verify, label: "Telegram" , href: "/dashboard" },
           ].map((b, i) => (
             <div key={i}>

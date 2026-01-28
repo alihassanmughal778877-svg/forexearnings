@@ -266,7 +266,7 @@ export function DashboardLayout({
 
       {/* Main content */}
       <main className="lg:ml-72 min-h-screen pt-20 lg:pt-0 pb-20 lg:pb-0">
-        <div className="p-4 md:p-6 lg:p-8">{children}</div>
+        <div className=" md:p-6 lg:p-8">{children}</div>
       </main>
 
       {/* Bottom Navigation for Mobile */}
